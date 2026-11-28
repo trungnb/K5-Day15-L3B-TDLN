@@ -98,7 +98,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 | Rủi ro bệnh nền / dị ứng / thủ thuật (`check_clinical_risks`) | **Thật** | Tra tất định trên `data/clinical_risk_rules.csv`: bệnh nền, dị ứng, thuốc nền × thuốc định kê / nhóm thủ thuật |
 | Chặn rủi ro (guardrail) | **Thật** | Code kiểm đủ mọi mã HIGH; chặn dòng model viết có mã bịa, liều hoặc chữ "an toàn"; từ chối 🚫 và nhắc ẩn danh bằng câu cố định; tin trả lời do code ráp. **Chưa làm:** regex bắt SĐT/CCCD, danh sách từ khoá vượt quyền (`docs/design.md` §11) |
 | Lời gọi AI ở quyết định trung tâm (`codebase/ai.py`) | **Thật** (từ CP3) | Tối đa 2 lần gọi mỗi ca: model 1 trích thực thể + cờ vượt quyền / định danh (JSON), model 2 diễn đạt lại các rule đã khớp. Model: `gemini-3.8-flash` (Google AI Studio, `MODEL_THINKING=low`). Không có `.env` thì chạy chế độ giả |
-| Bot Zalo (`bot/zalo_bot.py`) | **Thật** (vỏ mỏng) | Gọi chung `answer()`; chưa kiểm tài khoản Zalo ngoài nhắn vào được — xem `docs/team-plan.md` §E |
+| Bot Zalo (`bot/zalo_bot.py`) | **Thật** (vỏ mỏng) — **đã gỡ** | Gọi chung `answer()`. Chạy trên VM đến 28/11 21:10 rồi gỡ (sau CP4), nên bot không còn trả lời trên Zalo; xem lại bằng video CP4 (§7) hoặc tự chạy bằng lệnh ở trên khi có `ZALO_BOT_TOKEN` và key Gemini. Tài khoản Zalo ngoài nhóm đã nhắn vào được ngày 28/11 ([validation/log.md](validation/log.md)) |
 | Dữ liệu bệnh nhân | **Giả lập** | Chỉ ca giả lập / đã ẩn danh, không dùng dữ liệu sức khoẻ của người thật |
 
 ## Dùng AI vào việc gì
